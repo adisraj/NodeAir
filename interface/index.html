@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NodeAir Flight Booking</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header / Navigation -->
+    <header role="banner">
+        <nav class="nav" aria-label="Main navigation">
+            <a href="/" class="logo" tabindex="0">NodeAir</a>
+            <ul class="nav-links">
+                <li><a href="#searchForm" aria-current="page">Book</a></li>
+                <li><a href="#" tabindex="-1">Trips</a></li>
+                <li><a href="#" tabindex="-1">Check-in</a></li>
+                <li><a href="#" tabindex="-1">Support</a></li>
+            </ul>
+            <button class="login" aria-label="Login to your account">Login</button>
+        </nav>
+    </header>
+
+    <!-- Main Booking Section -->
+    <main>
+      <section id="searchForm" class="booking-section" aria-labelledby="booking-title">
+        <h1 id="booking-title">Where would you like to fly today?</h1>
+        <form class="booking-form" autocomplete="off" role="search">
+          <div class="tabs" role="tablist" aria-label="Trip type">
+            <button type="button" class="active" role="tab" aria-selected="true" aria-controls="oneway-panel" onclick="switchTripType('oneway')">One Way</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="roundtrip-panel" onclick="switchTripType('roundtrip')">Round Trip</button>
+          </div>
+          <div id="oneway-panel" class="form-panel" role="tabpanel" aria-labelledby="oneway" style="display:block;">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="sourceDropdown">From</label>
+                <select id="sourceDropdown" required aria-required="true"></select>
+              </div>
+              <div class="form-group">
+                <label for="destDropdown">To</label>
+                <select id="destDropdown" required aria-required="true"></select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="departure-date">Departure Date</label>
+                <input id="departure-date" type="date" required aria-required="true">
+              </div>
+              <div id="return-date-group" class="form-group" style="display: none;">
+                <label for="return-date">Return Date</label>
+                <input id="return-date" type="date">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="passengers">Passengers</label>
+                <select name="passengers" id="passengers">
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                  <option value="7">7</option>
+                  <option value="8">8</option>
+                  <option value="9">9</option>
+                  <option value="10">10</option>
+                </select>
+              </div>
+              <div class="form-group align-end">
+                <button id="searchButton" class="search-btn" type="button">Search Flights</button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- Flight Search Results -->
+      <section id="searchResults" class="flights-section" aria-labelledby="results-title" style="display: none;">
+        <h2 id="results-title">Available Flights for <span id="chosen-date"></span>:</h2>
+        <div id="booking-details"></div>
+        <div id="flight-results-container"></div>
+        <div id="return-flight-results-container" style="display:none;"></div>
+        <div id="date-selector"></div>
+        <div id="flights-container"></div>
+        <div class="total-fare">
+          <span>Total Airfare: <span id="total-fare">0</span> &#8377;</span>
+          <button id="next-btn" type="button">Next</button>
+        </div>
+      </section>
+
+      <!-- Passenger Details Section -->
+      <section id="passenger-details-section" class="details-section" aria-labelledby="passenger-title" style="display: none;">
+        <div class="details-container">
+          <h1 id="passenger-title">Passenger Details</h1>
+          <form id="passenger-form" autocomplete="off">
+            <fieldset>
+              <legend>Personal Information</legend>
+              <div class="gender-section">
+                <label for="gender-male"><input id="gender-male" type="radio" name="gender" value="male" required> Male</label>
+                <label for="gender-female"><input id="gender-female" type="radio" name="gender" value="female"> Female</label>
+                <label for="gender-other"><input id="gender-other" type="radio" name="gender" value="other"> Other</label>
+              </div>
+              <div class="name-section">
+                <label for="first-name">First & Middle Name *</label>
+                <input id="first-name" name="first-name" type="text" placeholder="First And Middle Name" required>
+                <label for="last-name">Last Name *</label>
+                <input id="last-name" name="last-name" type="text" placeholder="Last Name" required>
+              </div>
+              <div class="dob-section">
+                <label for="dob">Date Of Birth (Optional)</label>
+                <input id="dob" name="dob" type="date" placeholder="DD-MM-YYYY">
+              </div>
+              <div class="special-assistance">
+                <input type="checkbox" id="special-assistance" name="special-assistance">
+                <label for="special-assistance">Do you require special assistance?</label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Contact Details *</legend>
+              <div class="contact-section">
+                <label for="mobile">Mobile Number</label>
+                <input id="mobile" name="mobile" type="tel" placeholder="+91 Mobile Number" required pattern="[0-9]{10,15}">
+                <label for="email">Email ID</label>
+                <input id="email" name="email" type="email" placeholder="Email ID" required>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Trip Protection</legend>
+              <div class="insurance-section">
+                <h3>Travel assistance at ₹199</h3>
+                <label for="insurance-no"><input type="radio" name="insurance" id="insurance-no" value="no" checked> No, I will not be insured on this trip.</label>
+                <label for="insurance-yes"><input type="radio" name="insurance" id="insurance-yes" value="yes"> Yes, secure my trip.</label>
+              </div>
+            </fieldset>
+            <div class="submit-section">
+              <button type="submit">Next</button>
+            </div>
+          </form>
+        </div>
+        <aside class="trip-summary" aria-label="Trip summary">
+          <h2>Trip Summary <a href="#">Details</a></h2>
+          <div class="summary-box" id="summary-box">
+            <div class="flight-details"></div>
+          </div>
+          <div class="total-fare" id="total-box">
+            <h3>Total Fare</h3>
+            <div class="fare-box">
+              <p><strong>Total Amount:</strong></p>
+              <p><strong>  </strong></p>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+    <script>
+      // Global function for tab switching
+      function switchTripType(type) {
+        const onewayTab = document.querySelector('button[onclick="switchTripType(\'oneway\')"]');
+        const roundtripTab = document.querySelector('button[onclick="switchTripType(\'roundtrip\')"]');
+        const returnDateGroup = document.getElementById('return-date-group');
+        const returnDateInput = document.getElementById('return-date');
+        
+        // Update tab states
+        if (type === 'oneway') {
+          onewayTab.classList.add('active');
+          onewayTab.setAttribute('aria-selected', 'true');
+          roundtripTab.classList.remove('active');
+          roundtripTab.setAttribute('aria-selected', 'false');
+          returnDateGroup.style.display = 'none';
+          if (returnDateInput) returnDateInput.required = false;
+        } else {
+          roundtripTab.classList.add('active');
+          roundtripTab.setAttribute('aria-selected', 'true');
+          onewayTab.classList.remove('active');
+          onewayTab.setAttribute('aria-selected', 'false');
+          returnDateGroup.style.display = 'block';
+          if (returnDateInput) returnDateInput.required = true;
+        }
+        
+        // Update form validation
+        const form = document.querySelector('.booking-form');
+        if (form) {
+          form.checkValidity();
+        }
+      }
+      
+      // Initialize tab functionality when DOM is loaded
+      document.addEventListener('DOMContentLoaded', () => {
+        // Set default tab
+        switchTripType('oneway');
+        
+        // Add click handlers for tab buttons
+        document.querySelectorAll('.tabs button').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const type = e.target.textContent.toLowerCase().includes('round') ? 'roundtrip' : 'oneway';
+            switchTripType(type);
+          });
+        });
+      });
+    </script>
+    <script type="module" src="assets/js/main.js"></script>
+  </main>
+  
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>About NodeAir</h3>
+        <p>Your trusted partner for comfortable and affordable air travel.</p>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Book Flights</a></li>
+          <li><a href="#">My Trips</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <p>Email: support@nodeair.com</p>
+        <p>Phone: +1 (555) 123-4567</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2023 NodeAir. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

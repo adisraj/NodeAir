@@ -1,0 +1,13 @@
+/* Main CSS File - Imports all other styles */
+
+/* Base Styles */
+@import 'base.css';
+
+/* Component Styles */
+@import 'components/buttons.css';
+@import 'components/header.css';
+@import 'components/footer.css';
+
+/* Screen Styles */
+@import 'screens/booking.css';
+@import 'screens/passenger.css';
